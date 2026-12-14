@@ -1,0 +1,45 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;background:#0a2016;color:#fff;font:600 16px "Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;align-items:center;overflow:hidden;touch-action:none;user-select:none}
+#app{width:min(100vw,calc(100vh*16/9));position:relative}#stage{position:relative}
+canvas{width:100%;display:block;background:#000}
+/* top HUD */
+#hud{position:absolute;top:0;left:0;right:0;padding:3px 6px;background:#000b;font-size:clamp(11px,2.3vw,17px)}
+.r{display:flex;gap:8px;align-items:center;margin:2px 0}.r span{flex:1}#hm{color:#ffe14d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#ho{white-space:nowrap}#hud b{white-space:nowrap}
+.hr{color:#ff3b4e;text-shadow:0 0 6px #f008;letter-spacing:1px}.he{color:#ffffff99;letter-spacing:1px}.bf #hh{font-size:1.5em;line-height:1}
+#pb{flex:1;height:10px;background:#0008;border:2px solid #7dffa0;border-radius:6px;overflow:hidden}#pf{display:block;height:100%;width:0;background:#7dffa0;transition:width .4s}
+.pulse{animation:pl .8s infinite alternate}@keyframes pl{to{background:#e8a317;transform:scale(1.1)}}
+button{font:inherit;background:#2e9e4f;color:#fff;border:0;border-bottom:4px solid #1b6b33;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer;transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.15)}button:active{transform:translateY(2px)}button:disabled{background:#555;border-color:#333;opacity:.6;cursor:default}
+#hud button{min-height:30px;padding:2px 8px;border-width:0 0 2px}
+/* panels */
+#ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000a;padding:6px;overflow:auto}#ui.bot{align-items:flex-end;background:none}
+.pn{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;background:#0d2b1af0;border:3px solid #5ad37a;padding:14px 18px;border-radius:6px;max-width:96%;margin:auto;font-size:clamp(12px,2.4vw,17px)}
+h1{margin:0;font-size:clamp(30px,9vw,76px);letter-spacing:4px;color:#7dffa0;text-shadow:0 4px 0 #1b6b33,0 0 24px #000}.pn{animation:in .3s}@keyframes in{from{opacity:0;transform:scale(.94)}}.big{font-size:1.4em;padding:12px 40px}h2,h3,p{margin:0}small{font-weight:400}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}#qt{color:#ffe14d;font-size:1.3em}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#12361f;border:2px solid var(--c);border-bottom-width:5px;padding:7px 9px;min-height:0;font-size:.82em}
+.card .ic{font-size:1.7em;line-height:1}.card small{font-weight:400;opacity:.92}
+.bar{display:block;width:100%;height:6px;background:#0008;border-radius:4px;overflow:hidden}.bar u{display:block;height:100%;background:var(--c)}
+.al{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;font-size:.74em}.al span{background:#0008;padding:4px;border-radius:6px;border:1px solid #5ad37a}.al .lk{opacity:.55;border-color:#888}
+/* boss-fight ability bar */
+#ak{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:none;gap:5px;z-index:3}.bf #ak{display:flex}
+.ab{width:clamp(70px,13.5vw,112px);min-height:42px;padding:3px 2px;font-size:clamp(9px,1.5vw,12px);line-height:1.15;position:relative;overflow:hidden;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.95}
+.ab small{color:#ffe14d;font-size:1.05em}.ab .cd{position:absolute;left:0;bottom:0;width:100%;height:0;background:#000b;pointer-events:none}
+.ab.lk{background:#444;border-color:#222;opacity:.75}.ab.cl{background:#8a5a1a;border-color:#4a2a08}
+/* in a fight the HUD is one row so it never covers the boss bar */
+.bf #hud .r+.r{display:none}
+/* touch controls */
+#touch{display:none;justify-content:space-between;align-items:center;padding:8px}.t #touch{display:flex}.t #touch[hidden]{display:none!important}
+#dp{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:4px}
+#ab{display:flex;gap:8px}#touch button{width:48px;height:48px;padding:0;border-radius:50%;opacity:.88;touch-action:none}
+#touch #te{width:auto;border-radius:30px;padding:0 18px;height:70px;font-size:16px}#touch.f #te{display:none}
+.t #ak{position:static;transform:none;display:none;grid-template-columns:repeat(3,auto);gap:4px}.t.bf #ak{display:grid}
+#touch .ab{width:clamp(50px,calc((100vw - 190px)/3),72px);height:52px;border-radius:10px;font-size:10px}
+@media(orientation:landscape) and (max-height:520px){#touch{position:absolute;left:0;right:0;bottom:0;pointer-events:none}#touch>*{pointer-events:auto}}
+
+/* v4: academy, skins, touch polish */
+#ax{position:absolute;top:8px;right:8px;z-index:6;min-height:34px;padding:4px 12px;font-size:13px}
+#tf,#tv{display:none}.acad #tf,.acad #tv{display:block}.acad #te{display:block}
+.sw{display:block;height:24px;width:100%;border-radius:6px;margin:5px 0;border:2px solid #fff4}
+#ui ol{text-align:left;margin:4px 0;padding-left:22px;font-weight:400}#ui ol li{margin:3px 0}
+body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
